@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coffe &amp; Talk</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ── NAVIGATION ─────────────────────────── -->
+  <nav class="ct-nav">
+    <div class="container">
+      <span class="ct-logo">coffe &amp; talk</span>
+
+      <ul class="ct-nav-links">
+        <li><a href="#inicio">Home</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#eventos">Eventos</a></li>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#localizacao">Localização</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+
+      <div class="ct-nav-actions">
+        <button class="ct-cart-btn" id="cartBtn" aria-label="Carrinho">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M6 6h15l-1.5 9h-12z"/>
+            <circle cx="9" cy="20" r="1.5"/>
+            <circle cx="18" cy="20" r="1.5"/>
+            <path d="M6 6L5 3H2"/>
+          </svg>
+          <span class="ct-cart-count" id="cartCount">0</span>
+        </button>
+        <button class="nav-toggle" aria-label="Abrir menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile drawer -->
+  <div class="ct-nav-drawer" id="navDrawer">
+    <a href="#inicio">Home</a>
+    <a href="#menu">Menu</a>
+    <a href="#eventos">Eventos</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#localizacao">Localização</a>
+    <a href="#contato">Contato</a>
+  </div>
+
+  <!-- ── CART SIDEBAR ───────────────────────── -->
+  <div class="ct-cart-overlay" id="cartOverlay"></div>
+  <div class="ct-cart-sidebar" id="cartSidebar">
+    <div class="ct-cart-header">
+      <h3>Seu pedido</h3>
+      <button class="ct-cart-close" id="cartClose">&times;</button>
+    </div>
+    <div class="ct-cart-body" id="cartBody">
+      <div class="ct-cart-empty">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--cream-40)" stroke-width="1">
+          <path d="M6 6h15l-1.5 9h-12z"/>
+          <circle cx="9" cy="20" r="1.5"/>
+          <circle cx="18" cy="20" r="1.5"/>
+          <path d="M6 6L5 3H2"/>
+        </svg>
+        <p>Seu carrinho está vazio</p>
+        <span>Adicione itens do cardápio</span>
+      </div>
+    </div>
+    <div class="ct-cart-footer" id="cartFooter" style="display:none;">
+      <div class="ct-cart-total">
+        <span>Total</span>
+        <span id="cartTotal">R$ 0</span>
+      </div>
+      <button class="btn btn-primary btn-full" id="checkoutBtn">Finalizar pedido</button>
+    </div>
+  </div>
+
+  <!-- ── PRODUCT MODAL ───────────────────────── -->
+  <div class="ct-modal-overlay" id="modalOverlay"></div>
+  <div class="ct-modal" id="productModal">
+    <button class="ct-modal-close" id="modalClose">&times;</button>
+    <div class="ct-modal-content">
+      <div class="ct-modal-image">
+        <img id="modalImg" src="" alt="">
+      </div>
+      <div class="ct-modal-info">
+        <span class="ct-modal-badge" id="modalBadge"></span>
+        <h2 id="modalTitle"></h2>
+        <p class="ct-modal-desc" id="modalDesc"></p>
+        <div class="ct-modal-details">
+          <h4>Como é feito</h4>
+          <p id="modalProcess"></p>
+          <h4>Ingredientes</h4>
+          <ul id="modalIngredients"></ul>
+          <h4>Informações nutricionais</h4>
+          <div class="ct-nutrition" id="modalNutrition"></div>
+        </div>
+        <div class="ct-modal-actions">
+          <div class="ct-qty-control">
+            <button class="ct-qty-btn" id="qtyMinus">−</button>
+            <span id="qtyValue">1</span>
+            <button class="ct-qty-btn" id="qtyPlus">+</button>
+          </div>
+          <div class="ct-modal-price-row">
+            <span class="ct-modal-price" id="modalPrice"></span>
+            <button class="btn btn-primary" id="modalAddToCart">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 6h15l-1.5 9h-12z"/>
+                <circle cx="9" cy="20" r="1.5"/>
+                <circle cx="18" cy="20" r="1.5"/>
+                <path d="M6 6L5 3H2"/>
+              </svg>
+              Adicionar
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── CHECKOUT MODAL ─────────────────────── -->
+  <div class="ct-modal-overlay" id="checkoutOverlay"></div>
+  <div class="ct-modal ct-modal--checkout" id="checkoutModal">
+    <button class="ct-modal-close" id="checkoutClose">&times;</button>
+    <div class="ct-modal-content">
+      <div class="ct-checkout-info">
+        <h2>Finalizar pedido</h2>
+        <div class="ct-checkout-items" id="checkoutItems"></div>
+        <div class="ct-checkout-total" id="checkoutTotal"></div>
+      </div>
+      <div class="ct-checkout-payment">
+        <h3>Forma de pagamento</h3>
+        <div class="ct-payment-methods">
+          <label class="ct-payment-option">
+            <input type="radio" name="payment" value="pix" checked>
+            <div class="ct-payment-card">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 2L2 12l10 10 10-10L12 2z" fill="var(--gold)"/></svg>
+              <span>PIX</span>
+              <small>5% de desconto</small>
+            </div>
+          </label>
+          <label class="ct-payment-option">
+            <input type="radio" name="payment" value="card">
+            <div class="ct-payment-card">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+              <span>Cartão de crédito</span>
+              <small>Parcele em até 3x</small>
+            </div>
+          </label>
+          <label class="ct-payment-option">
+            <input type="radio" name="payment" value="debit">
+            <div class="ct-payment-card">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+              <span>Cartão de débito</span>
+            </div>
+          </label>
+        </div>
+        <div class="ct-checkout-form">
+          <div class="ct-form-group full">
+            <label class="ct-label">Nome completo</label>
+            <input class="ct-input" type="text" placeholder="Seu nome">
+          </div>
+          <div class="ct-form-group full">
+            <label class="ct-label">Telefone</label>
+            <input class="ct-input" type="tel" placeholder="(61) 99999-9999">
+          </div>
+          <div class="ct-form-group full">
+            <label class="ct-label">Observações</label>
+            <textarea class="ct-textarea" placeholder="Alguma observação sobre seu pedido?"></textarea>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-full" id="payBtn">Confirmar pagamento</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── HERO ───────────────────────────────── -->
+  <section class="ct-hero" id="inicio">
+    <div class="container">
+      <div class="ct-hero-text">
+        <div class="ct-hero-tag">✦ Café &amp; Conversas</div>
+        <h1>Um lugar para <em>pausar</em> e se conectar</h1>
+        <p class="ct-hero-desc">Onde boas ideias nascem entre uma xícara e outra. Tecnologia, arte, cultura — conversas que importam, num ambiente que acolhe.</p>
+        <div class="ct-hero-actions">
+          <a href="#menu" class="btn btn-primary">Explore o menu</a>
+          <a href="#sobre" class="btn btn-ghost">Nossa história</a>
+        </div>
+      </div>
+
+      <div class="ct-hero-visual">
+        <svg class="ct-cup-svg" viewBox="0 0 240 280" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <ellipse cx="120" cy="60" rx="72" ry="16" fill="rgba(200,169,110,0.15)" stroke="rgba(200,169,110,0.4)" stroke-width="1"/>
+          <path d="M48 60 L62 220 Q62 235 77 235 L163 235 Q178 235 178 220 L192 60 Z" fill="rgba(200,169,110,0.08)" stroke="rgba(200,169,110,0.35)" stroke-width="1"/>
+          <ellipse cx="120" cy="235" rx="43" ry="8" fill="rgba(200,169,110,0.12)" stroke="rgba(200,169,110,0.3)" stroke-width="1"/>
+          <path d="M192 100 Q220 100 220 130 Q220 160 192 160" stroke="rgba(200,169,110,0.4)" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <ellipse cx="120" cy="70" rx="58" ry="10" fill="rgba(60,30,10,0.7)"/>
+          <ellipse cx="110" cy="68" rx="18" ry="6" fill="rgba(200,169,110,0.12)" transform="rotate(-15 110 68)"/>
+          <circle cx="150" cy="72" r="3" fill="rgba(200,169,110,0.15)"/>
+          <text x="120" y="158" text-anchor="middle" font-family="Playfair Display, serif" font-size="13" fill="rgba(200,169,110,0.5)" font-style="italic">café &amp; talk</text>
+          <ellipse cx="120" cy="250" rx="50" ry="6" fill="rgba(0,0,0,0.25)"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── TICKER ─────────────────────────────── -->
+  <div class="ct-ticker" aria-hidden="true">
+    <div class="ct-ticker-track">
+      <span>Grãos selecionados</span><span class="dot">✦</span>
+      <span>Torração artesanal</span><span class="dot">✦</span>
+      <span>Latte art exclusivo</span><span class="dot">✦</span>
+      <span>Eventos semanais</span><span class="dot">✦</span>
+      <span>Wi-Fi gratuito</span><span class="dot">✦</span>
+      <span>Ambiente acolhedor</span><span class="dot">✦</span>
+      <span>Desde 1967</span><span class="dot">✦</span>
+      <span>Grãos selecionados</span><span class="dot">✦</span>
+      <span>Torração artesanal</span><span class="dot">✦</span>
+      <span>Latte art exclusivo</span><span class="dot">✦</span>
+      <span>Eventos semanais</span><span class="dot">✦</span>
+      <span>Wi-Fi gratuito</span><span class="dot">✦</span>
+      <span>Ambiente acolhedor</span><span class="dot">✦</span>
+      <span>Desde 1967</span><span class="dot">✦</span>
+    </div>
+  </div>
+
+  <!-- ── STATS ──────────────────────────────── -->
+  <section class="ct-stats">
+    <div class="container">
+      <div class="ct-stats-grid">
+        <div class="ct-stat">
+          <div class="ct-stat-num">12+</div>
+          <div class="ct-stat-label">Blends exclusivos</div>
+        </div>
+        <div class="ct-stat">
+          <div class="ct-stat-num">5k</div>
+          <div class="ct-stat-label">Conversas por mês</div>
+        </div>
+        <div class="ct-stat">
+          <div class="ct-stat-num">1967</div>
+          <div class="ct-stat-label">Desde</div>
+        </div>
+        <div class="ct-stat">
+          <div class="ct-stat-num">4.9★</div>
+          <div class="ct-stat-label">Avaliação média</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── MENU ───────────────────────────────── -->
+  <section class="ct-menu" id="menu">
+    <div class="container">
+      <span class="eyebrow">Cardápio</span>
+      <h2 class="section-title">Nosso menu</h2>
+      <p class="section-sub">Selecionado com carinho para cada momento do dia</p>
+
+      <div class="ct-menu-tabs">
+        <button class="ct-tab active" data-filter="all">Todos</button>
+        <button class="ct-tab" data-filter="cafe">Cafés</button>
+        <button class="ct-tab" data-filter="cha">Chás</button>
+        <button class="ct-tab" data-filter="doce">Doces</button>
+      </div>
+
+      <div class="ct-menu-grid" id="menuGrid">
+        <!-- Items will be generated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SPOTLIGHT ─────────────────────────── -->
+  <section class="ct-spotlight" aria-label="Destaque do menu">
+    <div class="container">
+      <p class="ct-spotlight-text">E claro, muito mais opções de cafés, chás, doces e salgados para cada momento do seu dia.</p>
+      <h2 class="ct-spotlight-title">Tudo isso e muito mais, venha experimentar!</h2>
+    </div>
+  </section>
+
+  <!-- ── EVENTS ─────────────────────────────── -->
+  <section class="ct-events" id="eventos">
+    <div class="container">
+      <span class="eyebrow">Agenda</span>
+      <h2 class="section-title">Próximos eventos</h2>
+      <p class="section-sub">Encontros, debates e experiências para quem ama conversar</p>
+
+      <div class="ct-events-grid">
+        <div class="ct-event-card">
+          <div class="ct-event-header">
+            <div>
+              <div class="ct-event-date">14</div>
+              <div class="ct-event-month">Jun</div>
+            </div>
+            <span class="ct-event-tag">Debate</span>
+          </div>
+          <div class="ct-event-body">
+            <div class="ct-event-title">IA &amp; Futuro do Trabalho</div>
+            <p class="ct-event-desc">Uma conversa aberta sobre como a inteligência artificial está transformando carreiras e criatividade.</p>
+            <div class="ct-event-meta">
+              <span>🕖 19h</span>
+              <span>📍 Salão principal</span>
+            </div>
+          </div>
+        </div>
+        <div class="ct-event-card">
+          <div class="ct-event-header">
+            <div>
+              <div class="ct-event-date">21</div>
+              <div class="ct-event-month">Jun</div>
+            </div>
+            <span class="ct-event-tag">Workshop</span>
+          </div>
+          <div class="ct-event-body">
+            <div class="ct-event-title">Cupping de Cafés Especiais</div>
+            <p class="ct-event-desc">Aprenda a identificar notas de sabor e aromas em diferentes origens de café com nosso barista.</p>
+            <div class="ct-event-meta">
+              <span>🕒 15h</span>
+              <span>📍 Varanda</span>
+            </div>
+          </div>
+        </div>
+        <div class="ct-event-card">
+          <div class="ct-event-header">
+            <div>
+              <div class="ct-event-date">28</div>
+              <div class="ct-event-month">Jun</div>
+            </div>
+            <span class="ct-event-tag">Clube do Livro</span>
+          </div>
+          <div class="ct-event-body">
+            <div class="ct-event-title">Leituras do Mês</div>
+            <p class="ct-event-desc">Encontro mensal do nosso clube de leitura. Este mês: ficção científica contemporânea brasileira.</p>
+            <div class="ct-event-meta">
+              <span>🕖 18h30</span>
+              <span>📍 Mezanino</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── TESTIMONIALS ───────────────────────── -->
+  <section class="ct-testimonials">
+    <div class="container">
+      <span class="eyebrow">Depoimentos</span>
+      <h2 class="section-title">O que dizem nossos clientes</h2>
+      <p class="section-sub">Histórias de quem faz parte da nossa comunidade</p>
+
+      <div class="ct-testimonials-grid">
+        <div class="ct-testimonial">
+          <div class="ct-stars">★★★★★</div>
+          <p class="ct-testimonial-text">"O melhor espresso da cidade, sem dúvida. Mas o que me faz voltar toda semana são as conversas que acontecem aqui."</p>
+          <div class="ct-testimonial-author">
+            <div class="ct-avatar">AM</div>
+            <div>
+              <div class="ct-author-name">Ana Moreira</div>
+              <div class="ct-author-sub">Designer · cliente desde 2020</div>
+            </div>
+          </div>
+        </div>
+        <div class="ct-testimonial">
+          <div class="ct-stars">★★★★★</div>
+          <p class="ct-testimonial-text">"Vim para um evento de tecnologia e acabei virando frequentador assíduo. O ambiente é único — acolhedor e estimulante ao mesmo tempo."</p>
+          <div class="ct-testimonial-author">
+            <div class="ct-avatar">RC</div>
+            <div>
+              <div class="ct-author-name">Rafael Costa</div>
+              <div class="ct-author-sub">Desenvolvedor · cliente desde 2021</div>
+            </div>
+          </div>
+        </div>
+        <div class="ct-testimonial">
+          <div class="ct-stars">★★★★★</div>
+          <p class="ct-testimonial-text">"Não é só um café. É um ponto de encontro cultural. Já participei de debates, lançamentos de livros e workshops incríveis aqui."</p>
+          <div class="ct-testimonial-author">
+            <div class="ct-avatar">JS</div>
+            <div>
+              <div class="ct-author-name">Julia Santos</div>
+              <div class="ct-author-sub">Escritora · cliente desde 2019</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── ABOUT ──────────────────────────────── -->
+  <section class="ct-about" id="sobre">
+    <div class="container">
+      <div>
+        <span class="eyebrow">Nossa história</span>
+        <h5> Coffe &amp; Talk </h5><p>em 1967, em meio às transformações culturais da época, a cafeteria café aurora nasceu do sonho de um casal que acreditava que boas conversas mereciam um bom café.
+
+com apenas seis mesas de madeira e um balcão simples, o pequeno espaço rapidamente se tornou ponto de encontro para estudantes, artistas e trabalhadores da cidade.
+
+ao longo das décadas, a cafeteria atravessou mudanças e desafios, mas manteve sua essência: cafés de qualidade, receitas artesanais e um ambiente acolhedor.
+
+hoje, preservando detalhes originais dos anos 60, a café aurora une tradição e modernidade, continuando a criar memórias e encontros em torno de cada xícara servida.</p>        
+        <div class="ct-about-features">
+          <div class="ct-feature">
+            <div class="ct-feature-dot"></div>
+            <span>Grãos de origem controlada, torrados semanalmente</span>
+          </div>
+          <div class="ct-feature">
+            <div class="ct-feature-dot"></div>
+            <span>Eventos culturais e de tecnologia toda semana</span>
+          </div>
+          <div class="ct-feature">
+            <div class="ct-feature-dot"></div>
+            <span>Espaço acessível com wi-fi de alta velocidade</span>
+          </div>
+          <div class="ct-feature">
+            <div class="ct-feature-dot"></div>
+            <span>Equipe apaixonada por café e por pessoas</span>
+          </div>
+        </div>
+
+        <a href="#contato" class="btn btn-outline-gold">Conheça a equipe</a>
+      </div>
+
+      <div class="ct-quote-box">
+        <div class="ct-quote-mark">"</div>
+        <p class="ct-quote-text">O café é o pretexto. A conversa é o ponto.</p>
+        <div class="ct-quote-author">— Enzo Daniel, 1967</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── LOCATION ───────────────────────────── -->
+  <section class="ct-location" id="localizacao">
+    <div class="container">
+      <div>
+        <span class="eyebrow">Onde estamos</span>
+        <h2 class="section-title">Venha nos visitar</h2>
+
+        <div class="ct-location-block">
+          <div class="ct-location-label">Endereço</div>
+          <div class="ct-location-val">Asa Sul, Qd 409 Bl C Loja 6<br>Brasília, DF</div>
+        </div>
+
+        <div class="ct-location-block">
+          <div class="ct-location-label">Horários</div>
+          <div class="ct-hours-grid">
+            <span class="day">Seg – Sex</span><span>7h às 21h</span>
+            <span class="day">Sábado</span><span>8h às 22h</span>
+            <span class="day">Domingo</span><span>9h às 18h</span>
+          </div>
+        </div>
+
+        <div class="ct-location-block">
+          <div class="ct-location-label">Contato</div>
+          <div class="ct-location-val">
+            contato@coffeandtalk.com.br<br>
+            +55 (61) 9 9155-3378
+          </div>
+        </div>
+
+        <div class="ct-location-block">
+          <div class="ct-location-label">Redes sociais</div>
+          <div class="ct-social-row">
+            <a href="#" class="ct-social-btn">Instagram</a>
+            <a href="#" class="ct-social-btn">Facebook</a>
+            <a href="#" class="ct-social-btn">WhatsApp</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="ct-map-placeholder">
+       <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1613.9411283884388!2d-47.900638447269024!3d-15.823949817881545!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x935a25356bd7958b%3A0xe7f4335496298f2b!2sAsa%20Sul%20Qd%20409%20BL%20C%20Loja%206%20-%20Plano%20Piloto%2C%20Bras%C3%ADlia%20-%20DF%2C%2070257-180!5e0!3m2!1spt-BR!2sbr!4v1780339394378!5m2!1spt-BR!2sbr" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── NEWSLETTER ─────────────────────────── -->
+  <section class="ct-newsletter">
+    <div class="container">
+      <div class="ct-newsletter-inner">
+        <span class="eyebrow">Newsletter</span>
+        <h2 class="section-title">Fique por dentro</h2>
+        <p>Novidades do menu, eventos exclusivos e histórias do café direto na sua caixa de entrada.</p>
+        <div class="ct-newsletter-form">
+          <input class="ct-input" type="email" placeholder="Seu melhor e-mail" aria-label="E-mail para newsletter">
+          <button class="btn btn-primary">Inscrever</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CONTACT ────────────────────────────── -->
+  <section class="ct-contact" id="contato">
+    <div class="container">
+      <div class="ct-contact-info">
+        <span class="eyebrow">Fale conosco</span>
+        <h2 class="section-title">Reservas &amp; mensagens</h2>
+        <p>Reservas, eventos privados, parcerias ou só um oi — estamos aqui para responder.</p>
+
+        <div class="ct-contact-links">
+          <a href="mailto:contato@coffeandtalk.com.br" class="ct-contact-link">
+            <div class="ct-contact-icon">✉</div>
+            contato@coffeandtalk.com.br
+          </a>
+          <a href="tel:+5531999990000" class="ct-contact-link">
+            <div class="ct-contact-icon">📞</div>
+            +55 (61) 9 9155-3378
+          </a>
+          <span class="ct-contact-link">
+            <div class="ct-contact-icon">📍</div>
+            Asa Sul, Qd 409 Bl C Loja 6 — Plano Piloto, BSB
+          </span>
+        </div>
+      </div>
+
+      <div>
+        <div class="ct-form">
+          <div class="ct-form-group">
+            <label class="ct-label" for="nome">Nome</label>
+            <input class="ct-input" type="text" id="nome" placeholder="Seu nome">
+          </div>
+          <div class="ct-form-group">
+            <label class="ct-label" for="email">E-mail</label>
+            <input class="ct-input" type="email" id="email" placeholder="seu@email.com">
+          </div>
+          <div class="ct-form-group full">
+            <label class="ct-label" for="assunto">Assunto</label>
+            <select class="ct-select" id="assunto">
+              <option value="">Selecione um assunto</option>
+              <option value="reserva">Reserva de mesa</option>
+              <option value="evento">Evento privado</option>
+              <option value="parceria">Parceria</option>
+              <option value="outro">Outro</option>
+            </select>
+          </div>
+          <div class="ct-form-group full">
+            <label class="ct-label" for="mensagem">Mensagem</label>
+            <textarea class="ct-textarea" id="mensagem" placeholder="Sua mensagem..."></textarea>
+          </div>
+          <div class="ct-form-group full">
+            <button class="btn btn-primary">Enviar mensagem</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ─────────────────────────────── -->
+  <footer class="ct-footer">
+    <div class="container">
+      <div class="ct-footer-top">
+        <div class="ct-footer-brand">
+          <span class="ct-logo">coffe &amp; talk</span>
+          <p>Um espaço onde o café é o pretexto e a conversa é o ponto. Desde 1967, em Brasília.</p>
+        </div>
+        <div class="ct-footer-col">
+          <h4>Navegação</h4>
+          <ul>
+            <li><a href="#inicio">Home</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#eventos">Eventos</a></li>
+            <li><a href="#sobre">Sobre</a></li>
+          </ul>
+        </div>
+        <div class="ct-footer-col">
+          <h4>Visite</h4>
+          <ul>
+            <li><a href="#localizacao">Localização</a></li>
+            <li><a href="#contato">Contato</a></li>
+            <li><a href="#contato">Reservas</a></li>
+            <li><a href="#eventos">Eventos privados</a></li>
+          </ul>
+        </div>
+        <div class="ct-footer-col">
+          <h4>Redes</h4>
+          <ul>
+            <li><a href="#">Instagram</a></li>
+            <li><a href="#">Facebook</a></li>
+            <li><a href="#">WhatsApp</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="ct-footer-bottom">
+        <span>© 2024 Coffe and Talk. Todos os direitos reservados.</span>
+        <span>Feito com ☕ em Belo Horizonte</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ── SCROLL TO TOP ──────────────────────── -->
+  <button class="ct-scroll-top" id="scrollTop" aria-label="Voltar ao topo">↑</button>
+
+  <!-- ── SCRIPTS ────────────────────────────── -->
+  <script>
+    // Menu data with detailed info
+    const menuItems = [
+      {
+        id: 1,
+        name: "Espresso clássico",
+        category: "cafe",
+        price: 8,
+        badge: "Favorito",
+        image: "https://www.cafescandelas.com/uploads/media_items/espresso-500.500.500.s.jpg",
+        desc: "Grãos brasileiros torrados no ponto, encorpados e aromáticos.",
+        process: "Utilizamos grãos 100% arábica da região de Minas Gerais, torrados artesanalmente em pequenos lotes. A extração é feita em máquina italiana profissional com pressão de 9 bar, resultando em um espresso com crema dourada e persistente. Servido em xícara de cerâmica pré-aquecida.",
+        ingredients: ["Café arábica torrado", "Água filtrada", "Crema natural"],
+        nutrition: { cal: "5 kcal", caffeine: "80mg", sugar: "0g" }
+      },
+      {
+        id: 2,
+        name: "Latte artesanal",
+        category: "cafe",
+        price: 14,
+        image: "https://www.cafescandelas.com/uploads/media_items/t%C3%A9-chai-latte-500.500.500.s.jpg",
+        desc: "Espresso duplo com leite vaporizado e latte art exclusivo.",
+        process: "Preparamos um espresso duplo com nossa blend exclusiva, adicionamos leite integral orgânico vaporizado na temperatura ideal de 65°C. Cada latte recebe um desenho único feito à mão pelo barista — corações, rosettas ou tulipas. A arte do latte é uma tradição que valorizamos desde 1967.",
+        ingredients: ["Espresso duplo", "Leite integral orgânico", "Arte latte"],
+        nutrition: { cal: "120 kcal", caffeine: "120mg", protein: "6g" }
+      },
+      {
+        id: 3,
+        name: "Iced Coffee Latte",
+        category: "cafe",
+        price: 18,
+        image: "https://www.cafescandelas.com/uploads/media_items/candelas-iced-coffee-latte.500.500.s.jpg",
+        desc: "Café espresso duplo com base de leite frio com gelo.",
+        process: "Espresso extraído e imediatamente resfriado sobre gelo de água filtrada para preservar os aromas. Adicionamos leite gelado batido até ficar cremoso. Finalizado com uma leve camada de espuma e raspas de chocolate belga. Perfeito para os dias quentes de Brasília.",
+        ingredients: ["Espresso duplo", "Leite gelado", "Gelo artesanal", "Chocolate belga"],
+        nutrition: { cal: "140 kcal", caffeine: "100mg", sugar: "8g" }
+      },
+      {
+        id: 4,
+        name: "Bolo Mocha Irlandês",
+        category: "doce",
+        price: 12,
+        badge: "Sazonal",
+        image: "https://img.magnific.com/fotos-premium/imagem-macro-de-bolo-de-mocha-irlandes-perfeitamente-trabalhado-em-fundo-branco_252600-1602.jpg",
+        desc: "Feito diariamente pela nossa confeiteira, sabores variados.",
+        process: "Massa de chocolate belga 70% cacau, umedecida com café espresso forte e uma pitada de uísque irlandês. Recheio de mousse de chocolate com nata fresca. Cobertura de ganache e decoração com grãos de café cristalizados. Assado fresh to order pela manhã.",
+        ingredients: ["Chocolate belga 70%", "Café espresso", "Uísse irlandês", "Nata fresca", "Ganache"],
+        nutrition: { cal: "320 kcal", sugar: "28g", protein: "5g" }
+      },
+      {
+        id: 5,
+        name: "Cold brew 24h",
+        category: "cafe",
+        price: 18,
+        image: "https://www.cafescandelas.com/uploads/media_items/candelas-cafe-%C3%BC-trifa-%C3%BCsico-v2.500.500.s.jpg",
+        desc: "Extração lenta a frio, suave e refrescante, sem amargor.",
+        process: "Grãos moídos grosso, mergulhados em água filtrada a 4°C por 24 horas. A extração a frio preserva os óleos aromáticos e elimina a acidez. Filtrado duas vezes e servido com gelo em copo de vidro. Pode ser apreciado puro ou com leite de amêndoas caseiro.",
+        ingredients: ["Café arábica especial", "Água filtrada", "Tempo: 24h"],
+        nutrition: { cal: "5 kcal", caffeine: "150mg", sugar: "0g" }
+      },
+      {
+        id: 6,
+        name: "Vienense",
+        category: "cafe",
+        price: 21,
+        badge: "Novo",
+        image: "https://www.cafescandelas.com/uploads/media_items/vien%C3%A9s-500.500.500.s.jpg",
+        desc: "Café espresso e nata meio batida. Adornado com raspas de chocolate.",
+        process: "Inspirado nas tradicionais cafeterias de Viena. Espresso encorpado coberto com uma generosa camada de nata meio batida (chantilly mais leve), polvilhado com raspas de chocolate amargo e canela em pó. Servido em xícara grande com pires de porcelana austríaca.",
+        ingredients: ["Espresso", "Nata meio batida", "Chocolate amargo", "Canela"],
+        nutrition: { cal: "180 kcal", caffeine: "80mg", sugar: "12g" }
+      },
+      {
+        id: 7,
+        name: "Chá Matcha Latte",
+        category: "cha",
+        price: 16,
+        badge: "Novo",
+        image: "https://www.cafescandelas.com/uploads/media_items/t%C3%A9-matcha-latte-500.500.500.s.jpg",
+        desc: "Matcha japonês ceremonial com leite vaporizado e mel.",
+        process: "Matcha de cerimônia importado de Uji, Japão, batido com bambu (chasen) até formar espuma. Adicionamos leite de aveia vaporizado e um fio de mel orgânico. Rico em antioxidantes e L-teanina, proporciona energia suave e foco mental.",
+        ingredients: ["Matcha ceremonial Uji", "Leite de aveia", "Mel orgânico"],
+        nutrition: { cal: "90 kcal", caffeine: "35mg", antioxidants: "Alto" }
+      },
+      {
+        id: 8,
+        name: "Croissant de Amêndoas",
+        category: "doce",
+        price: 15,
+        image: "https://confeitariadama.com.br/wp-content/uploads/2021/06/ConfeitariaDama_CROISSANT_AMENDOAS_DAN6011-1-510x758.jpg",
+        desc: "Massa folhada francesa com creme de amêndoas e açúcar de confeiteiro.",
+        process: "Massa fermentada por 48 horas com manteiga francesa, laminada em 27 dobras. Recheio de creme de amêndoas (frangipane) caseiro. Assado até dourar e finalizado com amêndoas laminadas tostadas e açúcar de confeiteiro. Crocante por fora, macio por dentro.",
+        ingredients: ["Manteiga francesa", "Farinha T55", "Creme de amêndoas", "Amêndoas laminadas"],
+        nutrition: { cal: "280 kcal", sugar: "18g", protein: "6g" }
+      },
+      {
+        id: 9,
+        name: "Irlandês",
+        category: "cafe",
+        price: 12,
+        image: "https://www.cafescandelas.com/uploads/media_items/irland%C3%A9s-500.500.500.s.jpg",
+        desc: "Café duplo espresso sobre base de whisky com camada de nata meio batida.",
+        process: "Crie uma base com whisky, acrescente os cafés espressos e culmine com muito cuidado com nata meio batida sem a misturar com o café.",
+        ingredients: ["Espresso", "Whisky", "Nata meio batida"],
+        nutrition: { cal: "200 kcal", caffeine: "50mg", sugar: "0g", alcohol: "14g" }
+      }
+    ];
+
+    // Cart state
+    let cart = [];
+    let currentModalItem = null;
+    let modalQty = 1;
+
+    // Render menu
+    function renderMenu(filter = 'all') {
+      const grid = document.getElementById('menuGrid');
+      const items = filter === 'all' ? menuItems : menuItems.filter(i => i.category === filter);
+      
+      grid.innerHTML = items.map(item => `
+        <div class="ct-menu-card" data-id="${item.id}" data-category="${item.category}">
+          <div class="ct-menu-image">
+            <img src="${item.image}" alt="${item.name}" class="ct-menu-img" loading="lazy">
+            <button class="ct-quick-add" data-id="${item.id}" title="Adicionar ao carrinho">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 6h15l-1.5 9h-12z"/>
+                <circle cx="9" cy="20" r="1.5"/>
+                <circle cx="18" cy="20" r="1.5"/>
+                <path d="M6 6L5 3H2"/>
+              </svg>
+            </button>
+          </div>
+          <div class="ct-menu-name">${item.name}</div>
+          <div class="ct-menu-desc">${item.desc}</div>
+          <div class="ct-menu-footer">
+            <span class="ct-menu-price">R$ ${item.price}</span>
+            ${item.badge ? `<span class="ct-menu-badge">${item.badge}</span>` : ''}
+          </div>
+        </div>
+      `).join('');
+
+      // Add click handlers
+      document.querySelectorAll('.ct-menu-card').forEach(card => {
+        card.addEventListener('click', (e) => {
+          if (!e.target.closest('.ct-quick-add')) {
+            openModal(parseInt(card.dataset.id));
+          }
+        });
+      });
+
+      document.querySelectorAll('.ct-quick-add').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          addToCart(parseInt(btn.dataset.id), 1);
+        });
+      });
+    }
+
+    // Modal functions
+    function openModal(id) {
+      const item = menuItems.find(i => i.id === id);
+      if (!item) return;
+      
+      currentModalItem = item;
+      modalQty = 1;
+      
+      document.getElementById('modalImg').src = item.image;
+      document.getElementById('modalImg').alt = item.name;
+      document.getElementById('modalTitle').textContent = item.name;
+      document.getElementById('modalDesc').textContent = item.desc;
+      document.getElementById('modalProcess').textContent = item.process;
+      document.getElementById('modalPrice').textContent = `R$ ${item.price}`;
+      document.getElementById('qtyValue').textContent = modalQty;
+      
+      const badge = document.getElementById('modalBadge');
+      if (item.badge) {
+        badge.textContent = item.badge;
+        badge.style.display = 'inline-block';
+      } else {
+        badge.style.display = 'none';
+      }
+      
+      document.getElementById('modalIngredients').innerHTML = 
+        item.ingredients.map(ing => `<li>${ing}</li>`).join('');
+      
+      const nutrition = document.getElementById('modalNutrition');
+      nutrition.innerHTML = Object.entries(item.nutrition).map(([key, val]) => `
+        <div class="ct-nutri-item">
+          <span>${key}</span>
+          <strong>${val}</strong>
+        </div>
+      `).join('');
+      
+      document.getElementById('modalOverlay').classList.add('active');
+      document.getElementById('productModal').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      document.getElementById('modalOverlay').classList.remove('active');
+      document.getElementById('productModal').classList.remove('active');
+      document.body.style.overflow = '';
+      currentModalItem = null;
+    }
+
+    // Cart functions
+    function addToCart(id, qty) {
+      const item = menuItems.find(i => i.id === id);
+      const existing = cart.find(c => c.id === id);
+      
+      if (existing) {
+        existing.qty += qty;
+      } else {
+        cart.push({ ...item, qty });
+      }
+      
+      updateCart();
+      showCartNotification();
+    }
+
+    function removeFromCart(id) {
+      cart = cart.filter(c => c.id !== id);
+      updateCart();
+    }
+
+    function updateCartQty(id, delta) {
+      const item = cart.find(c => c.id === id);
+      if (item) {
+        item.qty += delta;
+        if (item.qty <= 0) removeFromCart(id);
+        else updateCart();
+      }
+    }
+
+    function updateCart() {
+      const count = cart.reduce((sum, c) => sum + c.qty, 0);
+      const total = cart.reduce((sum, c) => sum + c.price * c.qty, 0);
+      
+      document.getElementById('cartCount').textContent = count;
+      document.getElementById('cartCount').style.display = count > 0 ? 'flex' : 'none';
+      
+      const body = document.getElementById('cartBody');
+      const footer = document.getElementById('cartFooter');
+      
+      if (cart.length === 0) {
+        body.innerHTML = `
+          <div class="ct-cart-empty">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--cream-40)" stroke-width="1">
+              <path d="M6 6h15l-1.5 9h-12z"/>
+              <circle cx="9" cy="20" r="1.5"/>
+              <circle cx="18" cy="20" r="1.5"/>
+              <path d="M6 6L5 3H2"/>
+            </svg>
+            <p>Seu carrinho está vazio</p>
+            <span>Adicione itens do cardápio</span>
+          </div>
+        `;
+        footer.style.display = 'none';
+      } else {
+        body.innerHTML = cart.map(item => `
+          <div class="ct-cart-item">
+            <img src="${item.image}" alt="${item.name}">
+            <div class="ct-cart-item-info">
+              <div class="ct-cart-item-name">${item.name}</div>
+              <div class="ct-cart-item-price">R$ ${item.price}</div>
+            </div>
+            <div class="ct-cart-item-qty">
+              <button onclick="updateCartQty(${item.id}, -1)">−</button>
+              <span>${item.qty}</span>
+              <button onclick="updateCartQty(${item.id}, 1)">+</button>
+            </div>
+          </div>
+        `).join('');
+        footer.style.display = 'block';
+        document.getElementById('cartTotal').textContent = `R$ ${total}`;
+      }
+    }
+
+    function showCartNotification() {
+      const btn = document.getElementById('cartBtn');
+      btn.classList.add('bounce');
+      setTimeout(() => btn.classList.remove('bounce'), 500);
+    }
+
+    function openCart() {
+      document.getElementById('cartOverlay').classList.add('active');
+      document.getElementById('cartSidebar').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCart() {
+      document.getElementById('cartOverlay').classList.remove('active');
+      document.getElementById('cartSidebar').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    // Checkout
+    function openCheckout() {
+      closeCart();
+      const total = cart.reduce((sum, c) => sum + c.price * c.qty, 0);
+      
+      document.getElementById('checkoutItems').innerHTML = cart.map(item => `
+        <div class="ct-checkout-item">
+          <span>${item.qty}x ${item.name}</span>
+          <span>R$ ${item.price * item.qty}</span>
+        </div>
+      `).join('');
+      
+      document.getElementById('checkoutTotal').innerHTML = `
+        <div class="ct-checkout-row">
+          <span>Subtotal</span>
+          <span>R$ ${total}</span>
+        </div>
+        <div class="ct-checkout-row">
+          <span>Taxa de serviço</span>
+          <span>R$ 0</span>
+        </div>
+        <div class="ct-checkout-row ct-checkout-row--total">
+          <span>Total</span>
+          <span>R$ ${total}</span>
+        </div>
+      `;
+      
+      document.getElementById('checkoutOverlay').classList.add('active');
+      document.getElementById('checkoutModal').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCheckout() {
+      document.getElementById('checkoutOverlay').classList.remove('active');
+      document.getElementById('checkoutModal').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    // Event listeners
+    document.getElementById('modalClose').addEventListener('click', closeModal);
+    document.getElementById('modalOverlay').addEventListener('click', closeModal);
+    
+    document.getElementById('qtyMinus').addEventListener('click', () => {
+      if (modalQty > 1) {
+        modalQty--;
+        document.getElementById('qtyValue').textContent = modalQty;
+      }
+    });
+    
+    document.getElementById('qtyPlus').addEventListener('click', () => {
+      modalQty++;
+      document.getElementById('qtyValue').textContent = modalQty;
+    });
+    
+    document.getElementById('modalAddToCart').addEventListener('click', () => {
+      if (currentModalItem) {
+        addToCart(currentModalItem.id, modalQty);
+        closeModal();
+      }
+    });
+
+    document.getElementById('cartBtn').addEventListener('click', openCart);
+    document.getElementById('cartClose').addEventListener('click', closeCart);
+    document.getElementById('cartOverlay').addEventListener('click', closeCart);
+    
+    document.getElementById('checkoutBtn').addEventListener('click', openCheckout);
+    document.getElementById('checkoutClose').addEventListener('click', closeCheckout);
+    document.getElementById('checkoutOverlay').addEventListener('click', closeCheckout);
+    
+    document.getElementById('payBtn').addEventListener('click', () => {
+      alert('Pedido confirmado! Você receberá um e-mail com os detalhes do pagamento.');
+      cart = [];
+      updateCart();
+      closeCheckout();
+    });
+
+    // Tab filter
+    document.querySelectorAll('.ct-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.ct-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        renderMenu(tab.dataset.filter);
+      });
+    });
+
+    // Hamburger toggle
+    const toggle = document.querySelector('.nav-toggle');
+    const drawer = document.getElementById('navDrawer');
+
+    toggle.addEventListener('click', () => {
+      const open = drawer.classList.toggle('open');
+      toggle.classList.toggle('open', open);
+      toggle.setAttribute('aria-expanded', open);
+    });
+
+    drawer.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        drawer.classList.remove('open');
+        toggle.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Scroll to top
+    const scrollBtn = document.getElementById('scrollTop');
+    window.addEventListener('scroll', () => {
+      scrollBtn.classList.toggle('visible', window.scrollY > 400);
+    });
+    scrollBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // Initialize
+    renderMenu();
+    updateCart();
+  </script>
+
+</body>
+</html>'''
